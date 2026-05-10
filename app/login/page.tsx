@@ -34,7 +34,8 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/dashboard");
+      // Pas besoin de setLoading(false) ici, on redirige immédiatement
+      setTimeout(() => router.push("/dashboard"), 100);
     } catch (err) {
       setError("Une erreur est survenue. Veuillez réessayer.");
       setLoading(false);

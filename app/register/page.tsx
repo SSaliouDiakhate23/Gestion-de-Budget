@@ -55,14 +55,19 @@ export default function RegisterPage() {
 
       if (data.user) {
         // Créer le profil utilisateur
-        await supabase.from("profiles").insert({
-          user_id: data.user.id,
-          monthly_budget: 500,
-          savings_goal: 100,
-          discipline_mode: false,
-        });
+        try {
+          await supabase.from("profiles").insert({
+            user_id: data.user.id,
+            monthly_budget: 500,
+            savings_goal: 100,
+            discipline_mode: false,
+          });
+        } catch (profileErr) {
+          console.error("Profile creation error:", profileErr);
+        }
 
-        router.push("/login?registered=true");
+        // Rediriger après création du profil
+        setTimeout(() => router.push("/login?registered=true"), 100);
       }
     } catch (err) {
       setError("Une erreur est survenue. Veuillez réessayer.");
