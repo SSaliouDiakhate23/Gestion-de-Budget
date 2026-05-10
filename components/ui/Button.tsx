@@ -17,10 +17,10 @@ export function Button({
   ...props
 }: ButtonProps) {
   const variants = {
-    primary: "bg-primary text-white hover:bg-primary-dark",
-    secondary: "bg-slate-200 text-foreground hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600",
-    danger: "bg-danger text-white hover:bg-danger/90",
-    ghost: "bg-transparent text-foreground hover:bg-hover-bg",
+    primary: "bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700",
+    secondary: "bg-slate-200 text-slate-900 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600",
+    danger: "bg-red-500 text-white hover:bg-red-600 active:bg-red-700",
+    ghost: "bg-transparent text-foreground hover:bg-slate-100 dark:hover:bg-slate-800",
   };
 
   const sizes = {
